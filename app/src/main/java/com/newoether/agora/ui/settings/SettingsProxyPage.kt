@@ -8,6 +8,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.AltRoute
 import androidx.compose.material.icons.rounded.Dns
 import androidx.compose.material.icons.rounded.Lan
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -35,6 +36,7 @@ fun SettingsProxyPage(viewModel: ChatViewModel, onBack: () -> Unit) {
     val username by viewModel.settings.proxyUsername.collectAsState()
     val password by viewModel.settings.proxyPassword.collectAsState()
     val bypass by viewModel.settings.proxyBypass.collectAsState()
+    val httpsOnly by viewModel.settings.httpsOnly.collectAsState()
     val showDocFab by viewModel.settings.showDocumentationFab.collectAsState()
 
     val proxyTypes = listOf("http" to "HTTP", "https" to "HTTPS", "socks5" to "SOCKS5")
@@ -45,6 +47,20 @@ fun SettingsProxyPage(viewModel: ChatViewModel, onBack: () -> Unit) {
         floatingActionButton = { if (showDocFab) DocumentationFab("proxy.md") }
     ) {
         SettingsGroupColumn {
+            SettingsGroup(
+                title = stringResource(R.string.settings_transport_security),
+                items = listOf({
+                    SettingsItem(
+                        headlineContent = { Text(stringResource(R.string.https_only)) },
+                        supportingContent = { Text(stringResource(R.string.https_only_desc)) },
+                        leadingContent = { Icon(Icons.Rounded.Lock, null, tint = MaterialTheme.colorScheme.primary) },
+                        trailingContent = {
+                            Switch(checked = httpsOnly, onCheckedChange = { viewModel.settings.setHttpsOnly(it) })
+                        },
+                        modifier = Modifier.clickable { viewModel.settings.setHttpsOnly(!httpsOnly) }
+                    )
+                })
+            )
             SettingsGroup(
                 title = stringResource(R.string.settings_proxy),
                 items = buildList {

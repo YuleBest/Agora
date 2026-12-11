@@ -516,6 +516,9 @@
     <string name="proxy_password">كلمة المرور (اختياري)</string>
     <string name="proxy_bypass">قائمة التجاوز</string>
     <string name="proxy_bypass_desc">المضيفون ونطاقات CIDR التي تتصل مباشرةً، واحد في كل سطر</string>
+    <string name="settings_transport_security">أمان النقل</string>
+    <string name="https_only">HTTPS فقط</string>
+    <string name="https_only_desc">رفض طلبات HTTP غير المشفرة؛ يبقى النطاق المحلي (127.0.0.1) فقط متاحًا. أوقف الخيار لاستخدام نقاط HTTP في الشبكة المحلية أو المستضافة ذاتيًا.</string>
     <string name="default_service_tier">مستوى الخدمة الافتراضي</string>
     <string name="openai_service_tier_title">مستوى الخدمة</string>
     <string name="openai_service_tier_desc">يتحكم في زمن الاستجابة وأولوية طلبات بروتوكول OpenAI.</string>

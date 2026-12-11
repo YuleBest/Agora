@@ -159,6 +159,16 @@ class AppContainer(
             LocalModelRuntime.bindIdleRetention(it.localModelIdleRetentionMinutes, appScope)
         }
     }
+
+    /** Projects the HTTPS-only policy into the process-scoped HTTP client, so foreground and
+     *  headless runs share one enforcement point. */
+    init {
+        appScope.launch {
+            settingsRepository.httpsOnly.collect { enabled ->
+                com.newoether.agora.api.HttpClient.setHttpsOnly(enabled)
+            }
+        }
+    }
     val conversationSettingsTransfers: ConversationSettingsTransferCoordinator by lazy {
         ConversationSettingsTransferCoordinator(conversationRepository, settingsRepository)
     }

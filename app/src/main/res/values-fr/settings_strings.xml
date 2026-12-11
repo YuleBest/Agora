@@ -516,6 +516,9 @@
     <string name="proxy_password">Mot de passe (facultatif)</string>
     <string name="proxy_bypass">Liste de contournement</string>
     <string name="proxy_bypass_desc">Hôtes et plages CIDR connectés directement, un par ligne</string>
+    <string name="settings_transport_security">Sécurité du transport</string>
+    <string name="https_only">HTTPS uniquement</string>
+    <string name="https_only_desc">Refuser les requêtes HTTP en clair ; seul le loopback (127.0.0.1) reste joignable. Désactivez pour utiliser des points d’accès HTTP sur le LAN ou auto-hébergés.</string>
     <string name="default_service_tier">Niveau de service par défaut</string>
     <string name="openai_service_tier_title">Niveau de service</string>
     <string name="openai_service_tier_desc">Contrôle la latence et la priorité des requêtes utilisant le protocole OpenAI.</string>
