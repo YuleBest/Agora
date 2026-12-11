@@ -108,8 +108,8 @@ internal val PROXY_PORT = stringPreferencesKey("proxy_port")
 internal val PROXY_USERNAME = stringPreferencesKey("proxy_username")
 internal val PROXY_PASSWORD = stringPreferencesKey("proxy_password")
 internal val PROXY_BYPASS = stringPreferencesKey("proxy_bypass")
-/** Refuse cleartext HTTP for every non-loopback host; `true` until the user opts out. */
-internal val HTTPS_ONLY_TRANSPORT = booleanPreferencesKey("https_only_transport")
+/** Opt-in for cleartext HTTP to any host, including credential-bearing requests; off by default. */
+internal val ALLOW_CLEARTEXT_HTTP = booleanPreferencesKey("allow_cleartext_http")
 internal val SHELL_CONFIRM_ENABLED = booleanPreferencesKey("shell_confirm_enabled")
 internal val ASK_USER_ENABLED = booleanPreferencesKey("ask_user_enabled")
 internal val ASK_USER_TIMEOUT_MINUTES = intPreferencesKey("ask_user_timeout_minutes")

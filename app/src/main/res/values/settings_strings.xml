@@ -534,8 +534,8 @@
     <string name="proxy_bypass">Bypass List</string>
     <string name="proxy_bypass_desc">Hosts and CIDR ranges that connect directly, one per line</string>
     <string name="settings_transport_security">Transport security</string>
-    <string name="https_only">HTTPS only</string>
-    <string name="https_only_desc">Refuse cleartext HTTP requests; only loopback (127.0.0.1) stays reachable. Turn off to use LAN or self-hosted HTTP endpoints.</string>
+    <string name="allow_cleartext_http">Allow cleartext HTTP</string>
+    <string name="allow_cleartext_http_desc">Allow plaintext HTTP to any host, including API keys. Off by default; enable only for an endpoint you trust.</string>
     <string name="default_service_tier">Default Service Tier</string>
     <string name="openai_service_tier_title">Service Tier</string>
     <string name="openai_service_tier_desc">Controls latency and processing priority for OpenAI-protocol requests.</string>

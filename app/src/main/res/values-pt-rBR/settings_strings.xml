@@ -517,8 +517,8 @@
     <string name="proxy_bypass">Lista de exceções</string>
     <string name="proxy_bypass_desc">Hosts e faixas CIDR que conectam diretamente, um por linha</string>
     <string name="settings_transport_security">Segurança de transporte</string>
-    <string name="https_only">Somente HTTPS</string>
-    <string name="https_only_desc">Recusar solicitações HTTP em texto claro; apenas o loopback (127.0.0.1) permanece acessível. Desative para usar endpoints HTTP na LAN ou auto-hospedados.</string>
+    <string name="allow_cleartext_http">Permitir HTTP em texto claro</string>
+    <string name="allow_cleartext_http_desc">Enviar HTTP em texto claro para qualquer host, incluindo chaves de API. Desativado por padrão; ative apenas para um endpoint confiável.</string>
     <string name="default_service_tier">Nível de serviço padrão</string>
     <string name="openai_service_tier_title">Nível de serviço</string>
     <string name="openai_service_tier_desc">Controla a latência e a prioridade das solicitações com protocolo OpenAI.</string>

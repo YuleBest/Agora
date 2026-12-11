@@ -522,8 +522,8 @@
     <string name="proxy_bypass">直連清單</string>
     <string name="proxy_bypass_desc">直接連線、不經過代理的主機與 CIDR 範圍,每行一個</string>
     <string name="settings_transport_security">傳輸安全</string>
-    <string name="https_only">僅使用 HTTPS</string>
-    <string name="https_only_desc">拒絕明文 HTTP 請求，僅本機回環（127.0.0.1）仍可存取。關閉後可使用區域網路或自架的 HTTP 端點。</string>
+    <string name="allow_cleartext_http">允許明文 HTTP</string>
+    <string name="allow_cleartext_http_desc">向任意主機傳送明文 HTTP 請求（包含 API Key）。預設關閉，僅在你信任該端點時開啟。</string>
     <string name="default_service_tier">預設服務層級</string>
     <string name="openai_service_tier_title">服務層級</string>
     <string name="openai_service_tier_desc">控制 OpenAI 協定請求的延遲與處理優先順序。</string>

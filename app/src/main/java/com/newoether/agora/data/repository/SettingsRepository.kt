@@ -197,9 +197,9 @@ class SettingsRepository(
     val proxyUsername: StateFlow<String> = publication.hot(settingsManager.proxyUsername, "")
     val proxyPassword: StateFlow<String> = publication.hot(settingsManager.proxyPassword, "")
     val proxyBypass: StateFlow<String> = publication.hot(settingsManager.proxyBypass, com.newoether.agora.data.SettingsManager.DEFAULT_PROXY_BYPASS)
-    private val transportSecurityStore = com.newoether.agora.data.TransportSecuritySettingsStore(settingsManager.context)
-    val httpsOnly: StateFlow<Boolean> = publication.hot(transportSecurityStore.httpsOnly, true)
-    fun setHttpsOnly(enabled: Boolean) { scope.launch { transportSecurityStore.saveHttpsOnly(enabled) } }
+    private val cleartextHttpStore = com.newoether.agora.data.CleartextHttpSettingsStore(settingsManager.context)
+    val allowCleartextHttp: StateFlow<Boolean> = publication.hot(cleartextHttpStore.allowCleartextHttp, false)
+    fun setAllowCleartextHttp(enabled: Boolean) { scope.launch { cleartextHttpStore.saveAllowCleartextHttp(enabled) } }
     val shellConfirmEnabled: StateFlow<Boolean> = publication.hot(settingsManager.shellConfirmEnabled, true)
     val askUserEnabled: StateFlow<Boolean> = publication.hot(settingsManager.askUserEnabled, true)
     val askUserTimeoutMinutes: StateFlow<Int> = publication.hot(settingsManager.askUserTimeoutMinutes, com.newoether.agora.data.DEFAULT_ASK_USER_TIMEOUT_MINUTES)

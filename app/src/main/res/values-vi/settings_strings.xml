@@ -517,8 +517,8 @@
     <string name="proxy_bypass">Danh sách bỏ qua</string>
     <string name="proxy_bypass_desc">Các máy chủ và dải CIDR kết nối trực tiếp, mỗi địa chỉ một dòng</string>
     <string name="settings_transport_security">Bảo mật truyền tải</string>
-    <string name="https_only">Chỉ HTTPS</string>
-    <string name="https_only_desc">Từ chối yêu cầu HTTP không mã hóa; chỉ loopback (127.0.0.1) còn truy cập được. Tắt để dùng điểm cuối HTTP trong LAN hoặc tự lưu trữ.</string>
+    <string name="allow_cleartext_http">Cho phép HTTP không mã hóa</string>
+    <string name="allow_cleartext_http_desc">Gửi HTTP không mã hóa đến mọi máy chủ, kể cả khóa API. Mặc định tắt; chỉ bật cho điểm cuối bạn tin cậy.</string>
     <string name="default_service_tier">Cấp dịch vụ mặc định</string>
     <string name="openai_service_tier_title">Cấp dịch vụ</string>
     <string name="openai_service_tier_desc">Kiểm soát độ trễ và mức ưu tiên cho các yêu cầu theo giao thức OpenAI.</string>

@@ -147,36 +147,21 @@ object HttpClient {
         return false
     }
 
-    /** Process-wide HTTPS-only policy. True until durable settings publish a stored opt-out, so
-     *  a cold start, a worker, or a headless automation run never sends cleartext off-device. */
-    @Volatile private var httpsOnlyTransport = true
+    /** Opt-in cleartext escape hatch. False by default, so the shipped credential guard stays in
+     *  force until the user explicitly allows plaintext HTTP from Settings. */
+    @Volatile private var allowCleartextHttp = false
 
-    /** Applies the HTTPS-only policy; called by the process-scoped settings projection. */
-    fun setHttpsOnly(enabled: Boolean) { httpsOnlyTransport = enabled }
-
-    /** Loopback traffic never leaves the device, so it stays reachable in HTTPS-only mode. */
-    internal fun isLoopbackHost(host: String): Boolean {
-        val h = host.lowercase().trim('[', ']')
-        return h == "localhost" || h == "::1" || h == "0:0:0:0:0:0:0:1" ||
-            h == "127.0.0.1" || h.startsWith("127.")
-    }
+    /** Applies the opt-in; called by the process-scoped settings projection. */
+    fun setAllowCleartextHttp(enabled: Boolean) { allowCleartextHttp = enabled }
 
     /** Fail-closed guard: never transmit API credentials over cleartext HTTP to a
-     *  non-local host. LAN / loopback / Tailscale endpoints (Ollama, self-hosted) stay allowed
-     *  unless the user has left the default HTTPS-only policy on, which refuses every
-     *  non-loopback cleartext request. */
+     *  non-local host. LAN / loopback / Tailscale endpoints (Ollama, self-hosted) stay allowed.
+     *  The user can opt out of the guard for a trusted cleartext endpoint. */
     fun guardCleartextCredentials(url: String, headers: Map<String, String>) {
         if (!url.startsWith("http://", ignoreCase = true)) return
+        if (allowCleartextHttp) return
         val host = try { java.net.URI(url).host ?: "" } catch (_: Exception) { "" }
-        val loopback = isLoopbackHost(host)
-        if (httpsOnlyTransport && !loopback) {
-            throw IOException(
-                "HTTPS-only transport is enabled: refusing cleartext HTTP to " +
-                    host.ifBlank { "that host" } +
-                    ". Use an https:// endpoint, or turn off HTTPS only in Settings → Proxy."
-            )
-        }
-        if (loopback || isLocalHost(host)) return
+        if (isLocalHost(host)) return
         if (headers.keys.any { it.lowercase() in CREDENTIAL_HEADERS }) {
             throw IOException(
                 "Refusing to send API credentials over cleartext HTTP to a non-local host. " +

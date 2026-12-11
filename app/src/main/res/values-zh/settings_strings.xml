@@ -534,8 +534,8 @@
     <string name="proxy_bypass">直连列表</string>
     <string name="proxy_bypass_desc">直接连接、不经过代理的主机和 CIDR 网段,每行一个</string>
     <string name="settings_transport_security">传输安全</string>
-    <string name="https_only">仅使用 HTTPS</string>
-    <string name="https_only_desc">拒绝明文 HTTP 请求，仅本机回环（127.0.0.1）仍可访问。关闭后可访问局域网或自建的 HTTP 端点。</string>
+    <string name="allow_cleartext_http">允许明文 HTTP</string>
+    <string name="allow_cleartext_http_desc">向任意主机发送明文 HTTP 请求（包括 API Key）。默认关闭，只在你信任该端点时开启。</string>
     <string name="default_service_tier">默认服务层级</string>
     <string name="openai_service_tier_title">服务层级</string>
     <string name="openai_service_tier_desc">控制 OpenAI 协议请求的延迟和处理优先级。</string>

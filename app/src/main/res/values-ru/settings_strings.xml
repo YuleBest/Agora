@@ -517,8 +517,8 @@
     <string name="proxy_bypass">Список исключений</string>
     <string name="proxy_bypass_desc">Хосты и диапазоны CIDR для прямого подключения, по одному в строке</string>
     <string name="settings_transport_security">Безопасность транспорта</string>
-    <string name="https_only">Только HTTPS</string>
-    <string name="https_only_desc">Отклонять HTTP-запросы без шифрования; доступен только loopback (127.0.0.1). Отключите, чтобы использовать HTTP-эндпоинты в локальной сети или на своём сервере.</string>
+    <string name="allow_cleartext_http">Разрешить HTTP без шифрования</string>
+    <string name="allow_cleartext_http_desc">Отправлять HTTP без шифрования на любой хост, включая ключи API. По умолчанию выключено; включайте только для доверенного эндпоинта.</string>
     <string name="default_service_tier">Уровень обслуживания по умолчанию</string>
     <string name="openai_service_tier_title">Уровень обслуживания</string>
     <string name="openai_service_tier_desc">Управляет задержкой и приоритетом запросов по протоколу OpenAI.</string>

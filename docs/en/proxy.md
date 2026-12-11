@@ -12,11 +12,11 @@ The proxy can affect provider requests, model synchronization, web search, MCP o
 
 The destination may still see traffic metadata, and the proxy operator can observe traffic according to the transport's encryption.
 
-## HTTPS-only transport
+## Cleartext HTTP
 
-**Settings → Network Proxy → Transport Security** carries the shipped **HTTPS only** switch, which is on by default. While it is on, every request to a non-loopback host must use `https://`; a cleartext `http://` provider, MCP server, speech, or search endpoint fails immediately with an explanation instead of sending data. Loopback addresses (`127.0.0.1`, `localhost`, `::1`) stay reachable because that traffic never leaves the device.
+Agora refuses to send API credentials over cleartext HTTP to a non-local host. Loopback, LAN, `.local`, and Tailscale endpoints are still allowed, so a self-hosted provider works without any extra setting; a public `http://` endpoint fails with an explanation instead.
 
-Turn the switch off to use LAN, Tailscale, or self-hosted `http://` endpoints. The credential rule applies in either mode: API keys are never sent over cleartext HTTP to a non-local host.
+**Settings → Network Proxy → Transport Security → Allow cleartext HTTP** is the opt-out from that guard and is off by default. Turn it on when you deliberately use a public `http://` endpoint you trust: requests, including their API keys, then travel unencrypted. Turn it off again as soon as the endpoint supports `https://`.
 
 ## Authentication and bypass
 

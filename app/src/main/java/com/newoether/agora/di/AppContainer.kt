@@ -160,12 +160,12 @@ class AppContainer(
         }
     }
 
-    /** Projects the HTTPS-only policy into the process-scoped HTTP client, so foreground and
+    /** Projects the cleartext-HTTP opt-in into the process-scoped HTTP client, so foreground and
      *  headless runs share one enforcement point. */
     init {
         appScope.launch {
-            settingsRepository.httpsOnly.collect { enabled ->
-                com.newoether.agora.api.HttpClient.setHttpsOnly(enabled)
+            settingsRepository.allowCleartextHttp.collect { enabled ->
+                com.newoether.agora.api.HttpClient.setAllowCleartextHttp(enabled)
             }
         }
     }

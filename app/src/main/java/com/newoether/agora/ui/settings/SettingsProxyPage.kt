@@ -36,7 +36,7 @@ fun SettingsProxyPage(viewModel: ChatViewModel, onBack: () -> Unit) {
     val username by viewModel.settings.proxyUsername.collectAsState()
     val password by viewModel.settings.proxyPassword.collectAsState()
     val bypass by viewModel.settings.proxyBypass.collectAsState()
-    val httpsOnly by viewModel.settings.httpsOnly.collectAsState()
+    val allowCleartextHttp by viewModel.settings.allowCleartextHttp.collectAsState()
     val showDocFab by viewModel.settings.showDocumentationFab.collectAsState()
 
     val proxyTypes = listOf("http" to "HTTP", "https" to "HTTPS", "socks5" to "SOCKS5")
@@ -51,13 +51,13 @@ fun SettingsProxyPage(viewModel: ChatViewModel, onBack: () -> Unit) {
                 title = stringResource(R.string.settings_transport_security),
                 items = listOf({
                     SettingsItem(
-                        headlineContent = { Text(stringResource(R.string.https_only)) },
-                        supportingContent = { Text(stringResource(R.string.https_only_desc)) },
+                        headlineContent = { Text(stringResource(R.string.allow_cleartext_http)) },
+                        supportingContent = { Text(stringResource(R.string.allow_cleartext_http_desc)) },
                         leadingContent = { Icon(Icons.Rounded.Lock, null, tint = MaterialTheme.colorScheme.primary) },
                         trailingContent = {
-                            Switch(checked = httpsOnly, onCheckedChange = { viewModel.settings.setHttpsOnly(it) })
+                            Switch(checked = allowCleartextHttp, onCheckedChange = { viewModel.settings.setAllowCleartextHttp(it) })
                         },
-                        modifier = Modifier.clickable { viewModel.settings.setHttpsOnly(!httpsOnly) }
+                        modifier = Modifier.clickable { viewModel.settings.setAllowCleartextHttp(!allowCleartextHttp) }
                     )
                 })
             )
